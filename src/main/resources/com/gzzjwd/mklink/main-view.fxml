@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="400" prefWidth="700" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gzzjwd.mklink.controller.MkLinkController">
+    <children>
+        <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="411.0" VBox.vgrow="ALWAYS">
+            <children>
+                <AnchorPane layoutX="51.0" layoutY="14.0" prefHeight="46.0" prefWidth="597.0" style="-fx-background-color: gay; -fx-border-radius: 10;">
+                    <children>
+                        <Label fx:id="labSource" layoutX="19.0" layoutY="14.0" prefHeight="46.0" prefWidth="75.0" text="源路径：" />
+                        <TextField fx:id="txtSource" disable="true" layoutX="77.0" layoutY="25.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择源路径" />
+                        <Button fx:id="btnSource" layoutX="488.0" layoutY="25.0" mnemonicParsing="false" onAction="#onBtnSourceChooser" text="选择路径" />
+                    </children>
+                </AnchorPane>
+                <AnchorPane layoutX="51.0" layoutY="71.0" prefHeight="46.0" prefWidth="597.0" style="-fx-background-color: gay;">
+                    <children>
+                        <Label fx:id="labTarget" layoutX="18.0" layoutY="12.0" prefHeight="46.0" prefWidth="75.0" text="映射路径：" />
+                        <TextField fx:id="txtTarget" layoutX="77.0" layoutY="25.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择映射路径" />
+                        <Button fx:id="btnTarget" layoutX="488.0" layoutY="25.0" mnemonicParsing="false" onAction="#onBtnTargetChooser" text="选择路径" />
+                    </children>
+                </AnchorPane>
+            <AnchorPane layoutX="51.0" layoutY="147.0" prefHeight="223.0" prefWidth="608.0" style="-fx-background-color: gay;">
+               <children>
+                   <RadioButton layoutX="15.0" layoutY="42.0" mnemonicParsing="false" selected="true" text="/J 为目录创建软链接，允许相对路径或绝对路径的链接" userData="J">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="radMode" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton disable="true" layoutX="15.0" layoutY="73.0" mnemonicParsing="false" text="/D 为建目录符号链接(快捷方式)" toggleGroup="$radMode" userData="D" />
+                  <RadioButton disable="true" layoutX="15.0" layoutY="101.0" mnemonicParsing="false" text="/H 为文件创建硬链接，属于硬链接" toggleGroup="$radMode" userData="H" />
+                  <Label layoutX="20.0" layoutY="10.0" text="链接模式：MkLink [/J] [/D] [/H] Link Target">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="20.0" layoutY="130.0" text="Link 指定新的符号链接名称" />
+                  <Label layoutX="20.0" layoutY="153.0" text="Target 指定新链接引用的路径(绝对或者相对)" />
+                   <Button  fx:id="btnLink" layoutX="413.0" layoutY="127.0" mnemonicParsing="false" onAction="#onBtnLink" prefHeight="46.0" prefWidth="143.0" text="设置软连接" textFill="#ff0505" />
+                   <Button  fx:id="btnUnLink" layoutX="412.0" layoutY="37.0" mnemonicParsing="false" onAction="#onBtnUnLink" prefHeight="46.0" prefWidth="143.0" text="取消软连接" />
+                  <Label layoutX="24.0" layoutY="185.0" text="*取消软链接只需选择源路径即可" textFill="#e90000" />
+               </children>
+            </AnchorPane>
+            </children>
+        </AnchorPane>
+    </children>
+</VBox>
