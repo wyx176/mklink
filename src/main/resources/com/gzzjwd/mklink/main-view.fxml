@@ -69,9 +69,10 @@
                   </Label>
                   <Label layoutX="20.0" layoutY="130.0" text="Link 指定新的符号链接名称" />
                   <Label layoutX="20.0" layoutY="153.0" text="Target 指定新链接引用的路径(绝对或者相对)" />
-                   <Button  fx:id="btnLink" layoutX="413.0" layoutY="127.0" mnemonicParsing="false" onAction="#onBtnLink" prefHeight="46.0" prefWidth="143.0" text="设置软连接" textFill="#ff0505" />
-                   <Button  fx:id="btnUnLink" layoutX="412.0" layoutY="37.0" mnemonicParsing="false" onAction="#onBtnUnLink" prefHeight="46.0" prefWidth="143.0" text="取消软连接" />
+                   <Button fx:id="btnLink" layoutX="413.0" layoutY="103.0" mnemonicParsing="false" onAction="#onBtnLink" prefHeight="46.0" prefWidth="143.0" text="设置软连接" textFill="#ff0505" />
+                   <Button fx:id="btnUnLink" layoutX="412.0" layoutY="28.0" mnemonicParsing="false" onAction="#onBtnUnLink" prefHeight="46.0" prefWidth="143.0" text="取消软连接" />
                   <Label layoutX="24.0" layoutY="185.0" text="*取消软链接只需选择源路径即可" textFill="#e90000" />
+                  <Button fx:id="btnOpenUrl" layoutX="414.0" layoutY="171.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="143.0" text="查看项目" onAction="#onBtnOpenUrl"/>
                </children>
             </AnchorPane>
             </children>

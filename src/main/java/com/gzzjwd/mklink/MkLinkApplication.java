@@ -1,14 +1,17 @@
 package com.gzzjwd.mklink;
 
 import javafx.application.Application;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class MkLinkApplication extends Application {
+    
     @Override
     public void start(Stage stage) throws IOException {
         Image image = new Image("icon.png");

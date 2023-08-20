@@ -1,5 +1,6 @@
 package com.gzzjwd.mklink.controller;
 
+import cn.hutool.core.util.RuntimeUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gzzjwd.mklink.domain.MkLink;
 import com.gzzjwd.mklink.util.FileUtil;
@@ -33,6 +34,10 @@ public class MkLinkController {
     
     @FXML
     private Button btnUnLink;
+    
+    @FXML
+    private Button btnOpenUrl;
+    
     /**
      * 单选按钮组
      */
@@ -104,6 +109,17 @@ public class MkLinkController {
         mkLinkFactory.getFactory(mode).unMkLink(new MkLink(txtSource.getText(),txtTarget.getText(),mode));
         btnUnLink.setText("取消软连接");
         disable(false);
+    }
+    
+    /**
+     * 打开项目地址
+     */
+    @FXML
+    protected void onBtnOpenUrl() {
+        StringBuffer sb = new StringBuffer();
+        sb.append("cmd /c start ");
+        sb.append("https://gitee.com/devret/mklink.git");
+        RuntimeUtil.exec(sb.toString());
     }
     
     private void disable(Boolean disable){
