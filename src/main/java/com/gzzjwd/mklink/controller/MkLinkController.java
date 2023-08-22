@@ -123,7 +123,6 @@ public class MkLinkController {
     }
     
     private void disable(Boolean disable){
-        txtSource.setDisable(disable);
         txtTarget.setDisable(disable);
         btnSource.setDisable(disable);
         btnTarget.setDisable(disable);
