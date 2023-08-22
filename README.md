@@ -1,16 +1,17 @@
 # MkLink软链接
 
 #### 介绍
-软链接创建工具
+软链接快捷创建工具
 
 #### 软件架构
 javaFx
 
 
 #### 安装教程
-
-1.  软件编译后会生成jar包。
-2.  通过exe4j将jar转换成可执行文件
+1.  开发环境jdk17
+2.  软件编译后会生成jar包
+3.  通过exe4j将jar转换成可执行文件
+4.  最后用Inno Setup打包完成
 
 #### 使用说明
 
@@ -29,9 +30,5 @@ javaFx
 
 #### 特技
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+1.  [jar转exe](https://exe4j.apponic.com/)
+2.  [打包工具](https://jrsoftware.org/)
