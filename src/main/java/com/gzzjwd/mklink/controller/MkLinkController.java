@@ -90,7 +90,7 @@ public class MkLinkController {
         String mode  = radMode.getSelectedToggle().getUserData().toString();
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(mode).mkLink(new MkLink(txtSource.getText(),txtTarget.getText(),mode));
-        UI.setText("设置软链接...",btnLink);
+        UI.setText("设置软链接",btnLink);
         disable(false);
     }
     
