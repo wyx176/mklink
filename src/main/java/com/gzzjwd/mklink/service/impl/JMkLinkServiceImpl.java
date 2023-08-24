@@ -25,7 +25,8 @@ public class JMkLinkServiceImpl extends MkLinkService {
                 return false;
             }
         }
-        String zipName = getZipName(link.getSourcePath());
+        //获取备份文件名称
+        String zipName = getBackupName(link.getSourcePath());
         try {
             //压缩源文件下的资源文件，保存
             ZipUtil.zip(link.getSourcePath(), zipName);
@@ -47,8 +48,13 @@ public class JMkLinkServiceImpl extends MkLinkService {
             try {
                 //解压回原来的路径
                 ZipUtil.unzip(zipName, link.getSourcePath());
-                
-            }catch (Exception unzipEx){}
+            }catch (Exception unzipEx){
+                //如果解压回去时候失败，(一般是源路径下的部分文件被占用导致的)则把压缩包单独解压一份，单个文件单独移动过去
+                String unzipPath = getBackupNamePath(link.getSourcePath());
+                ZipUtil.unzip(zipName,unzipPath);
+                //移动
+                FileUtil.moveFile(link.getSourcePath(),unzipPath, cn.hutool.core.io.FileUtil.loopFiles(unzipPath));
+            }
             return false;
         }
         
@@ -75,7 +81,7 @@ public class JMkLinkServiceImpl extends MkLinkService {
      */
     @Override
     protected boolean doUnMkLink(MkLink link) {
-        String zipName = getZipName(link.getSourcePath());
+        String zipName = getBackupName(link.getSourcePath());
         try {
             //压缩源路径下的资源文件，保存
             ZipUtil.zip(link.getSourcePath(), zipName);

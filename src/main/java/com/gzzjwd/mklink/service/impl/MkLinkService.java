@@ -110,13 +110,28 @@ public abstract class MkLinkService implements IMkLinkService {
     }
     
     /**
-     * 创建生成文件的压缩包名称
+     * 压缩包的备份路径：当前软件安装路径下的/backup/2023/01/01/test_12_00_00.zip
      * @param path
      * @return
      */
-    public String getZipName(String path){
-        String fileName = getLastPathName(path)+"_"+ DateUtil.format(new Date(), DatePattern.NORM_DATETIME_FORMAT).replaceAll("-","_").replaceAll(":","_").replaceAll(" ","_")+".zip";
-        return fileName;
+    public String getBackupName(String path){
+        return getBackupNamePath(path)+".zip";
+    }
+    
+    /**
+     * 获取备份路径
+     * @return
+     */
+    public String getBackupPath(){
+        return "backup\\" + DateUtil.thisYear()+"\\"+(DateUtil.thisMonth()+1)+"\\"+DateUtil.thisDayOfMonth()+"\\";
+    }
+    
+    /**
+     * 获取备份路径+源文件名称路径
+     * @return
+     */
+    public String getBackupNamePath(String path){
+        return getBackupPath()+getLastPathName(path)+"_"+ DateUtil.format(new Date(), DatePattern.NORM_TIME_PATTERN).replaceAll(":","_");
     }
     
     /**

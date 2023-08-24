@@ -84,13 +84,13 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnLink() {
-        btnLink.setText("设置中...");
+        UI.setText("设置中...",btnLink);
         disable(true);
         //获取单选框的值
         String mode  = radMode.getSelectedToggle().getUserData().toString();
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(mode).mkLink(new MkLink(txtSource.getText(),txtTarget.getText(),mode));
-        btnLink.setText("设置软链接");
+        UI.setText("设置软链接...",btnLink);
         disable(false);
     }
     
