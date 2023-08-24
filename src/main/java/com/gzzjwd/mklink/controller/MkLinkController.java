@@ -5,6 +5,7 @@ import cn.hutool.core.util.StrUtil;
 import com.gzzjwd.mklink.domain.MkLink;
 import com.gzzjwd.mklink.util.FileUtil;
 import com.gzzjwd.mklink.util.MkLinkFactory;
+import com.gzzjwd.mklink.util.UI;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -34,9 +35,6 @@ public class MkLinkController {
     
     @FXML
     private Button btnUnLink;
-    
-    @FXML
-    private Button btnOpenUrl;
     
     /**
      * 单选按钮组
@@ -101,13 +99,13 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnUnLink() {
-        btnUnLink.setText("取消中...");
+        UI.setText("取消中...",btnUnLink);
         disable(true);
         //获取单选框的值
         String mode  = radMode.getSelectedToggle().getUserData().toString();
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(mode).unMkLink(new MkLink(txtSource.getText(),txtTarget.getText(),mode));
-        btnUnLink.setText("取消软连接");
+        UI.setText("取消软连接",btnUnLink);
         disable(false);
     }
     
@@ -122,11 +120,11 @@ public class MkLinkController {
         RuntimeUtil.exec(sb.toString());
     }
     
+    /**
+     * 禁用、启用控件
+     * @param disable
+     */
     private void disable(Boolean disable){
-        txtTarget.setDisable(disable);
-        btnSource.setDisable(disable);
-        btnTarget.setDisable(disable);
-        btnLink.setDisable(disable);
-        btnUnLink.setDisable(disable);
+        UI.setDisable(disable,txtTarget,btnSource,btnTarget,btnLink,btnUnLink);
     }
 }
