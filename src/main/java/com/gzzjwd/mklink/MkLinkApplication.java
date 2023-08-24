@@ -1,10 +1,9 @@
 package com.gzzjwd.mklink;
 
+import com.gzzjwd.mklink.util.AppUtil;
 import javafx.application.Application;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
@@ -18,7 +17,7 @@ public class MkLinkApplication extends Application {
         stage.getIcons().add(image);
         FXMLLoader fxmlLoader = new FXMLLoader(MkLinkApplication.class.getResource("main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("MkLink v1.1 - 52Pojie By w678");
+        stage.setTitle("MkLink v"+ AppUtil.getAppVersion() +" - 52Pojie By w678");
         stage.setScene(scene);
         stage.show();
     }
