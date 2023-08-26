@@ -6,7 +6,7 @@
 
     <groupId>com.gzzjwd</groupId>
     <artifactId>MkLink</artifactId>
-    <version>1.1</version>
+    <version>1.2</version>
     <name>MkLink</name>
 
     <properties>
@@ -20,6 +20,11 @@
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-core</artifactId>
+            <version>${hutool.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-http</artifactId>
             <version>${hutool.version}</version>
         </dependency>
         <dependency>

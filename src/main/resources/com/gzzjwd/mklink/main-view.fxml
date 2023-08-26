@@ -40,7 +40,7 @@
     <children>
         <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="411.0" VBox.vgrow="ALWAYS">
             <children>
-                <AnchorPane layoutX="51.0" layoutY="16.0" prefHeight="73.0" prefWidth="597.0" style="-fx-background-color: gay; -fx-border-radius: 10;">
+                <AnchorPane layoutX="51.0" layoutY="16.0" prefHeight="73.0" prefWidth="597.0" style=" -fx-border-radius: 10;">
                     <children>
                         <Label fx:id="labSource" layoutX="19.0" layoutY="21.0" prefHeight="46.0" prefWidth="75.0" text="源路径：" />
                         <TextField fx:id="txtSource" disable="true" layoutX="77.0" layoutY="31.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择源路径" />
@@ -52,14 +52,14 @@
                   </Label>
                     </children>
                 </AnchorPane>
-                <AnchorPane layoutX="51.0" layoutY="77.0" prefHeight="46.0" prefWidth="597.0" style="-fx-background-color: gay;">
+                <AnchorPane layoutX="51.0" layoutY="77.0" prefHeight="46.0" prefWidth="597.0" >
                     <children>
                         <Label fx:id="labTarget" layoutX="18.0" layoutY="12.0" prefHeight="46.0" prefWidth="75.0" text="映射路径：" />
                         <TextField fx:id="txtTarget" layoutX="77.0" layoutY="25.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择映射路径(不存在时自动创建)" />
                         <Button fx:id="btnTarget" layoutX="488.0" layoutY="25.0" mnemonicParsing="false" onAction="#onBtnTargetChooser" text="选择路径" />
                     </children>
                 </AnchorPane>
-            <AnchorPane layoutX="51.0" layoutY="147.0" prefHeight="223.0" prefWidth="608.0" style="-fx-background-color: gay;">
+            <AnchorPane layoutX="51.0" layoutY="147.0" prefHeight="223.0" prefWidth="608.0" >
                <children>
                    <RadioButton layoutX="15.0" layoutY="42.0" mnemonicParsing="false" selected="true" text="/J 为目录创建软链接，允许相对路径或绝对路径的链接" userData="J">
                      <toggleGroup>

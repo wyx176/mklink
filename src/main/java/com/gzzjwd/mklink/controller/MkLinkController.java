@@ -1,8 +1,9 @@
 package com.gzzjwd.mklink.controller;
 
-import cn.hutool.core.util.RuntimeUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gzzjwd.mklink.domain.MkLink;
+import com.gzzjwd.mklink.enums.Constant;
+import com.gzzjwd.mklink.util.AppUtil;
 import com.gzzjwd.mklink.util.FileUtil;
 import com.gzzjwd.mklink.util.MkLinkFactory;
 import com.gzzjwd.mklink.util.UI;
@@ -114,10 +115,7 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnOpenUrl() {
-        StringBuffer sb = new StringBuffer();
-        sb.append("cmd /c start ");
-        sb.append("https://gitee.com/devret/mklink.git");
-        RuntimeUtil.exec(sb.toString());
+        AppUtil.openBrowser(Constant.PROJECT_GIT.getCode());
     }
     
     /**

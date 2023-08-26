@@ -2,6 +2,7 @@ module com.gzzjwd.mklink {
     requires javafx.controls;
     requires javafx.fxml;
     requires cn.hutool.core;
+    requires cn.hutool.http;
     requires java.sql;
     
     
