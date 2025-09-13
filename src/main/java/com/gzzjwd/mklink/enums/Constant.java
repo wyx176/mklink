@@ -9,6 +9,7 @@ public enum Constant {
     PROJECT_GIT("https://gitee.com/devret/mklink.git"),
     PROJECT_RELEASES("https://gitee.com/devret/mklink/releases/"),
     PROJECT_TAG("https://gitee.com/devret/mklink/releases/tag/"),
+    MV_SUCCESS("处理结束"),
     END("");
     
     private String code;

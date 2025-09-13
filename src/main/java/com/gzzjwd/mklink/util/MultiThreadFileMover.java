@@ -1,5 +1,6 @@
 package com.gzzjwd.mklink.util;
 
+import com.gzzjwd.mklink.enums.Constant;
 import com.gzzjwd.mklink.enums.ControlEnum;
 import javafx.application.Platform;
 
@@ -72,7 +73,7 @@ public class MultiThreadFileMover {
                     // 等待所有任务完成
                     try {
                         latch.await();
-                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"所有文件移动完成");
+                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS, Constant.MV_SUCCESS.getCode());
                     } catch (InterruptedException e) {
                         UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"任务被中断: " + e.getMessage());
                         Thread.currentThread().interrupt();

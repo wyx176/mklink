@@ -6,7 +6,9 @@ import javafx.scene.control.Control;
 import javafx.scene.control.Labeled;
 import javafx.scene.control.TextArea;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
@@ -70,62 +72,66 @@ public class UI {
     /**
      * 启动日志处理线程
      */
-    private static void startLogProcessor() {
-        Thread logProcessor = new Thread(() -> {
-            isRunning.set(true);
-            StringBuilder batch = new StringBuilder();
-            long lastUpdate = System.currentTimeMillis();
-            
-            while (isRunning.get()) {
-                try {
-                    // 从队列中获取消息，带超时机制
-                    LogMessage logMessage = logQueue.poll();
-                    if (logMessage != null) {
-                        // 检查消息是否过期（超过5秒的消息丢弃）
-                        batch.append(logMessage.getMessage()).append("\n");
-                        queueSize.decrementAndGet();
-                    }
-                    
-                    // 检查是否需要更新UI
-                    boolean shouldUpdate = batch.length() > 0 && (
-                        batch.length() >= BATCH_SIZE ||
-                        (System.currentTimeMillis() - lastUpdate) >= UPDATE_INTERVAL ||
-                        logQueue.isEmpty()
-                    );
-                    
-                    // 如果队列过大，强制更新以避免内存问题
-                    if (queueSize.get() > MAX_QUEUE_SIZE) {
-                        shouldUpdate = true;
-                    }
-                    
-                    if (shouldUpdate && batch.length() > 0) {
-                        final String textToUpdate = batch.toString();
-                        final LogMessage finalLogMessage = logMessage;
-                        
-                        // 新UI
-                        Platform.runLater(() -> updateTextAreas(finalLogMessage, textToUpdate));
-                        
-                        batch.setLength(0);
-                        lastUpdate = System.currentTimeMillis();
-                    }
-                    
-                    // 如果队列为空或消息处理及时，短暂休眠避免过度占用CPU
-                    if (logMessage == null || (System.currentTimeMillis() - lastUpdate) < 50) {
-                        Thread.sleep(5); // 减少休眠时间以提高响应性
-                    }
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                    break;
-                } catch (Exception e) {
-                    e.printStackTrace();
+private static void startLogProcessor() {
+    Thread logProcessor = new Thread(() -> {
+        isRunning.set(true);
+        // 使用Map来按name分组存储消息
+        Map<String, StringBuilder> batchByControl = new HashMap<>();
+        long lastUpdate = System.currentTimeMillis();
+        
+        while (isRunning.get()) {
+            try {
+                LogMessage logMessage = logQueue.poll();
+                if (logMessage != null) {
+                    // 按name分组存储消息
+                    batchByControl.computeIfAbsent(logMessage.getName(), k -> new StringBuilder())
+                                  .append(logMessage.getMessage()).append("\n");
+                    queueSize.decrementAndGet();
                 }
+                
+                // 检查是否需要更新UI
+                boolean shouldUpdate = !batchByControl.isEmpty() && (
+                    batchByControl.values().stream().anyMatch(sb -> sb.length() >= BATCH_SIZE) ||logQueue.isEmpty()
+                );
+                
+                // 如果队列过大，强制更新以避免内存问题
+                if (queueSize.get() > MAX_QUEUE_SIZE) {
+                    shouldUpdate = true;
+                }
+                
+                if (shouldUpdate && !batchByControl.isEmpty()) {
+                    // 为每个控件分别更新
+                    for (Map.Entry<String, StringBuilder> entry : batchByControl.entrySet()) {
+                        final String name = entry.getKey();
+                        final String textToUpdate = entry.getValue().toString();
+                        
+                        Platform.runLater(() -> {
+                            LogMessage msgWithTarget = new LogMessage(name, textToUpdate);
+                            updateTextAreas(msgWithTarget, textToUpdate);
+                        });
+                    }
+                    
+                    batchByControl.clear();
+                    lastUpdate = System.currentTimeMillis();
+                }
+                
+                // 如果队列为空或消息处理及时，短暂休眠避免过度占用CPU
+                if (logMessage == null || (System.currentTimeMillis() - lastUpdate) < 50) {
+                    Thread.sleep(5);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        });
-        logProcessor.setDaemon(true);
-        logProcessor.setPriority(Thread.NORM_PRIORITY + 1); // 提高线程优先级
-        logProcessor.start();
-    }
-    
+        }
+    });
+    logProcessor.setDaemon(true);
+    logProcessor.setPriority(Thread.NORM_PRIORITY + 1);
+    logProcessor.start();
+}
+
     /**
      * 更新TextArea控件
      */
@@ -160,7 +166,6 @@ public class UI {
                 String currentText = textArea.getText();
                 textArea.setText(currentText.substring(currentLength - 40000)); // 保留最近的40000字符
             }
-            
             textArea.appendText(textToUpdate);
             // 自动滚动到最新日志
             textArea.setScrollTop(Double.MAX_VALUE);
