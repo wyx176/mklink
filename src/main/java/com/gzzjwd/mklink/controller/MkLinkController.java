@@ -6,10 +6,7 @@ import com.gzzjwd.mklink.domain.MkLink;
 import com.gzzjwd.mklink.enums.Constant;
 import com.gzzjwd.mklink.enums.ControlEnum;
 import com.gzzjwd.mklink.enums.LinkTypeEnum;
-import com.gzzjwd.mklink.util.AppUtil;
-import com.gzzjwd.mklink.util.FileUtil;
-import com.gzzjwd.mklink.util.MkLinkFactory;
-import com.gzzjwd.mklink.util.UI;
+import com.gzzjwd.mklink.util.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -75,7 +72,8 @@ public class MkLinkController {
                 ,new ControlWrapper<>(ControlEnum.BTN_UNLINK,btnUnLink)
                 ,new ControlWrapper<>(ControlEnum.TXT_THREAD_COUNT,txtThreadCount)
         );
-        txtThreadCount.setText(AppUtil.calculateOptimalThreadCount()+"");
+        int threadCount = AppUtil.calculateOptimalThreadCount();
+        txtThreadCount.setText(threadCount+"");
         // 添加线程数输入框的数字验证
         txtThreadCount.textProperty().addListener((observable, oldValue, newValue) -> {
             if (!newValue.matches("\\d*")) {
@@ -99,6 +97,8 @@ public class MkLinkController {
                 txtThreadCount.setText("1");
             }
         });
+        // 初始化线程池
+        new GlobalThreadPool(threadCount);
     }
     
     /**

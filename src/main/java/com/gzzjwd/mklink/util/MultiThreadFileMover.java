@@ -13,8 +13,6 @@ import java.nio.file.StandardCopyOption;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 public class MultiThreadFileMover {
     private ExecutorService executor;
@@ -41,9 +39,12 @@ public class MultiThreadFileMover {
         if (!targetDir.exists()) {
             targetDir.mkdirs();
         }
-        
+        if(GlobalThreadPool.getCorePoolSize()!=threadCount){
+            GlobalThreadPool.setCorePoolSize(threadCount);
+            GlobalThreadPool.setMaximumPoolSize(threadCount);
+        }
         // 创建线程池
-        executor = Executors.newFixedThreadPool(threadCount);
+        executor = GlobalThreadPool.getInstance();
         
         // 在单独的线程中执行移动任务，避免阻塞
         new Thread(() -> {
@@ -84,18 +85,6 @@ public class MultiThreadFileMover {
             } catch (Exception e) {
                 UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"文件移动过程中发生错误: " + e.getMessage());
             } finally {
-                // 关闭线程池
-                executor.shutdown();
-                try {
-                    if (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
-                        executor.shutdownNow();
-                    }
-                } catch (InterruptedException e) {
-                    UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"任务被中断: " + e.getMessage());
-                    executor.shutdownNow();
-                    Thread.currentThread().interrupt();
-                }
-                
                 // 执行完成回调
                 if (onComplete != null) {
                     Platform.runLater(onComplete);
@@ -112,8 +101,6 @@ public class MultiThreadFileMover {
         if (source.isDirectory()) {
             // 如果是文件夹，创建对应的目标文件夹
             target.mkdirs();
-            UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"处理目录: " + source.getAbsolutePath());
-            
             // 处理子文件和子文件夹
             File[] files = source.listFiles();
             if (files != null) {
@@ -128,9 +115,7 @@ public class MultiThreadFileMover {
                 
                 // 移动完所有内容后尝试删除空目录
                 if (source.list() != null && Objects.requireNonNull(source.list()).length == 0) {
-                    if (source.delete()) {
-                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"已删除空目录: " + source.getAbsolutePath());
-                    }else {
+                    if (!source.delete()) {
                         UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"删除空目录失败: " + source.getAbsolutePath());
                     }
                 }
@@ -159,14 +144,5 @@ public class MultiThreadFileMover {
         Files.move(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
 
         UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"已移动: " + sourceFile.getAbsolutePath());
-    }
-    
-    /**
-     * 取消正在进行的任务
-     */
-    public void cancel() {
-        if (executor != null && !executor.isShutdown()) {
-            executor.shutdownNow();
-        }
     }
 }
