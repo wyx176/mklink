@@ -45,14 +45,21 @@ public final boolean mkLink(MkLink link) {
         return handleFailure("无法验证源路径是否为软链接，请检查路径有效性或权限！");
     }
 
+    // 判断目标路径是否存在
+    if (!FileUtil.exist(link.getTargetPath())) {
+        if (FileUtil.mkdir(link.getTargetPath())==null) {
+            return handleFailure("创建映射路径失败！");
+        }
+    }
+    
     // 判断目标路径是否已经是软链接
     try {
         if (FileUtil.isLink(new File(link.getTargetPath()))) {
-            return handleFailure("源路径已经是软链接！");
+            return handleFailure("映射路径已是软链接！");
         }
     } catch (IOException e) {
         // 可以考虑添加日志记录：logger.warn("检查目标路径是否为软链接时发生异常", e);
-        return handleFailure("无法验证源路径是否为软链接，请检查路径有效性或权限！");
+        return handleFailure("无法验证映射路径是否为软链接，请检查路径有效性或权限！");
     }
 
     // 判断是否正确的路径盘符
