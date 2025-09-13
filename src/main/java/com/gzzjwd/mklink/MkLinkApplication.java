@@ -17,7 +17,7 @@ public class MkLinkApplication extends Application {
         stage.getIcons().add(image);
         FXMLLoader fxmlLoader = new FXMLLoader(MkLinkApplication.class.getResource("main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("MkLink "+ AppUtil.getAppVersion() +" - 52Pojie By w678");
+        stage.setTitle("MkLink "+ AppUtil.getAppVersion());
         stage.setScene(scene);
         stage.show();
         
