@@ -145,4 +145,15 @@ public class AppUtil {
         sb.append(url);
         RuntimeUtil.exec(sb.toString());
     }
+    
+    /**
+     * 根据CPU核心数计算最佳线程数
+     * 对于I/O密集型任务，通常使用CPU核心数的2倍
+     * @return 最佳线程数
+     */
+    public static int calculateOptimalThreadCount() {
+        int cpuCores = Runtime.getRuntime().availableProcessors();
+        // 对于文件I/O操作，通常使用CPU核心数的1-2倍
+        return Math.max(2, cpuCores * 2);
+    }
 }

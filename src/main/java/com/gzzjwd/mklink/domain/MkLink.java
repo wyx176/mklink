@@ -18,12 +18,22 @@ public class MkLink {
      */
     private String mode;
     
+    /**
+     * 线程数
+     */
+    private Integer threadCount;
+    
     public MkLink(){}
     
-    public MkLink(String sourcePath, String targetPath, String mode) {
+    public MkLink(String sourcePath, String targetPath, String mode, Integer threadCount) {
         this.sourcePath = sourcePath;
         this.targetPath = targetPath;
         this.mode = mode;
+        this.threadCount = threadCount;
+    }
+    
+    public MkLink(String sourcePath) {
+        this.sourcePath = sourcePath;
     }
     
     public String getSourcePath() {
@@ -48,5 +58,13 @@ public class MkLink {
     
     public void setMode(String mode) {
         this.mode = mode;
+    }
+    
+    public Integer getThreadCount() {
+        return threadCount;
+    }
+    
+    public void setThreadCount(Integer threadCount) {
+        this.threadCount = threadCount;
     }
 }

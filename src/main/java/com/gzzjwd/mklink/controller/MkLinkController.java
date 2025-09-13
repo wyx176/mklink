@@ -1,19 +1,23 @@
 package com.gzzjwd.mklink.controller;
 
 import cn.hutool.core.util.StrUtil;
+import com.gzzjwd.mklink.domain.ControlWrapper;
 import com.gzzjwd.mklink.domain.MkLink;
 import com.gzzjwd.mklink.enums.Constant;
+import com.gzzjwd.mklink.enums.ControlEnum;
+import com.gzzjwd.mklink.enums.LinkTypeEnum;
 import com.gzzjwd.mklink.util.AppUtil;
 import com.gzzjwd.mklink.util.FileUtil;
 import com.gzzjwd.mklink.util.MkLinkFactory;
 import com.gzzjwd.mklink.util.UI;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
 import javafx.stage.DirectoryChooser;
 
 import java.io.File;
+import java.util.Arrays;
 
 /**
  * 操作入口
@@ -38,15 +42,65 @@ public class MkLinkController {
     private Button btnUnLink;
     
     /**
-     * 单选按钮组
+     * 日志
      */
     @FXML
-    private ToggleGroup radMode;
+    private TextArea txtSuccess;
     
+    @FXML
+    private TextArea txtError;
+    
+    /**
+     * 线程数量
+      */
+    @FXML
+    private TextField txtThreadCount;
     /**
      * 软链接实现类创建工厂
      */
     private MkLinkFactory mkLinkFactory = new MkLinkFactory();
+    
+    /**
+     * 页面加载完成事件处理
+     */
+    @FXML
+    private void initialize() {
+        // 注册控件
+        UI.registeredControls(new ControlWrapper<>(ControlEnum.TEXT_AREA_SUCCESS,txtSuccess)
+                ,new ControlWrapper<>(ControlEnum.TEXT_AREA_ERROR,txtError)
+                ,new ControlWrapper<>(ControlEnum.TXT_TARGET,txtTarget)
+                ,new ControlWrapper<>(ControlEnum.BTN_SOURCE,btnSource)
+                ,new ControlWrapper<>(ControlEnum.BTN_TARGET,btnTarget)
+                ,new ControlWrapper<>(ControlEnum.BTN_LINK,btnLink)
+                ,new ControlWrapper<>(ControlEnum.BTN_UNLINK,btnUnLink)
+                ,new ControlWrapper<>(ControlEnum.TXT_THREAD_COUNT,txtThreadCount)
+        );
+        txtThreadCount.setText(AppUtil.calculateOptimalThreadCount()+"");
+        // 添加线程数输入框的数字验证
+        txtThreadCount.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                // 如果输入的不是数字，恢复到旧值
+                txtThreadCount.setText(oldValue);
+            } else if (!newValue.isEmpty() && !newValue.equals("0")) {
+                // 如果输入的是有效数字且不为0，更新值
+                try {
+                    int value = Integer.parseInt(newValue);
+                    if (value < 1) {
+                        txtThreadCount.setText("1");
+                    }
+                } catch (NumberFormatException e) {
+                    txtThreadCount.setText("1");
+                }
+            } else if (newValue.equals("0")) {
+                // 如果输入0，自动改为1
+                txtThreadCount.setText("1");
+            } else if (newValue.isEmpty()) {
+                // 如果为空，设置默认值1
+                txtThreadCount.setText("1");
+            }
+        });
+    }
+    
     /**
      * 源路径选择事件
      */
@@ -85,14 +139,10 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnLink() {
-        UI.setText("设置中...",btnLink);
-        disable(true);
-        //获取单选框的值
-        String mode  = radMode.getSelectedToggle().getUserData().toString();
+        UI.updateLabelText(ControlEnum.BTN_LINK, "设置中...");
+        UI.setDisable(true, Arrays.asList(ControlEnum.TEXT_AREA_ERROR,ControlEnum.TEXT_AREA_SUCCESS));
         //根据mode值通过工厂获取具体调用哪个实现类
-        mkLinkFactory.getFactory(mode).mkLink(new MkLink(txtSource.getText(),txtTarget.getText(),mode));
-        UI.setText("设置软链接",btnLink);
-        disable(false);
+        mkLinkFactory.getFactory(LinkTypeEnum.J).mkLink(new MkLink(txtSource.getText(),txtTarget.getText(), LinkTypeEnum.J, Integer.parseInt(txtThreadCount.getText())));
     }
     
     /**
@@ -100,14 +150,10 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnUnLink() {
-        UI.setText("取消中...",btnUnLink);
-        disable(true);
-        //获取单选框的值
-        String mode  = radMode.getSelectedToggle().getUserData().toString();
+        UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消中...");
+        UI.setDisable(true, Arrays.asList(ControlEnum.TEXT_AREA_ERROR,ControlEnum.TEXT_AREA_SUCCESS));
         //根据mode值通过工厂获取具体调用哪个实现类
-        mkLinkFactory.getFactory(mode).unMkLink(new MkLink(txtSource.getText(),txtTarget.getText(),mode));
-        UI.setText("取消软连接",btnUnLink);
-        disable(false);
+        mkLinkFactory.getFactory(LinkTypeEnum.J).unMkLink(new MkLink(txtSource.getText()));
     }
     
     /**
@@ -118,11 +164,4 @@ public class MkLinkController {
         AppUtil.openBrowser(Constant.PROJECT_GIT.getCode());
     }
     
-    /**
-     * 禁用、启用控件
-     * @param disable
-     */
-    private void disable(Boolean disable){
-        UI.setDisable(disable,txtTarget,btnSource,btnTarget,btnLink,btnUnLink);
-    }
 }
