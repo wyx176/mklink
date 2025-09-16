@@ -1,4 +1,4 @@
-module com.gzzjwd.mklink {
+module com.mklink {
     requires cn.hutool.core;
     requires cn.hutool.http;
     requires java.sql;
@@ -6,22 +6,22 @@ module com.gzzjwd.mklink {
     requires javafx.fxml;
     
     // 允许在运行时访问此模块中的类
-    opens com.gzzjwd.mklink to javafx.fxml;
-    opens com.gzzjwd.mklink.controller to javafx.fxml;
-    opens com.gzzjwd.mklink.domain to javafx.fxml;
-    opens com.gzzjwd.mklink.util to javafx.fxml;
-    opens com.gzzjwd.mklink.enums to javafx.fxml;
-    opens com.gzzjwd.mklink.service to javafx.fxml;
-    opens com.gzzjwd.mklink.service.impl to javafx.fxml;
+    opens org.mklink to javafx.fxml;
+    opens org.mklink.controller to javafx.fxml;
+    opens org.mklink.domain to javafx.fxml;
+    opens org.mklink.util to javafx.fxml;
+    opens org.mklink.enums to javafx.fxml;
+    opens org.mklink.service to javafx.fxml;
+    opens org.mklink.service.impl to javafx.fxml;
     
     // 开放资源包访问权限
     opens i18n to javafx.fxml;
 
-    exports com.gzzjwd.mklink;
-    exports com.gzzjwd.mklink.controller;
-    exports com.gzzjwd.mklink.domain;
-    exports com.gzzjwd.mklink.enums;
-    exports com.gzzjwd.mklink.service;
-    exports com.gzzjwd.mklink.service.impl;
-    exports com.gzzjwd.mklink.util;
+    exports org.mklink;
+    exports org.mklink.controller;
+    exports org.mklink.domain;
+    exports org.mklink.enums;
+    exports org.mklink.service;
+    exports org.mklink.service.impl;
+    exports org.mklink.util;
 }

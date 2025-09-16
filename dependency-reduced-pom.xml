@@ -27,7 +27,7 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>com.gzzjwd.mklink/com.gzzjwd.mklink.MkLinkApplication</mainClass>
+          <mainClass>com.mklink/org.mklink.MkLinkApplication</mainClass>
           <launcher>app</launcher>
           <jlinkZipName>app</jlinkZipName>
           <jlinkImageName>app</jlinkImageName>
@@ -48,7 +48,7 @@
             <configuration>
               <transformers>
                 <transformer>
-                  <mainClass>com.gzzjwd.mklink.MkLinkApplication</mainClass>
+                  <mainClass>org.mklink.MkLinkApplication</mainClass>
                 </transformer>
               </transformers>
             </configuration>
