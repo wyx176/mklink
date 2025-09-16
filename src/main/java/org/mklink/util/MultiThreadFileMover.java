@@ -99,7 +99,7 @@ public class MultiThreadFileMover {
                             } catch (Exception e) {
                                 UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR, LanguageUtil.getString("error.move.failed") + e.getMessage());
                             } finally {
-                                UI.updateLabelText(ControlEnum.LABEL_FILE_SIZE, LanguageUtil.getString("label.log") + tasks.size() + " / " + LanguageUtil.getString("success.operation.completed") + currentTaskCount.incrementAndGet());
+                                UI.updateLabelText(ControlEnum.LABEL_FILE_SIZE, LanguageUtil.getString("label.log") + tasks.size() + " / " + LanguageUtil.getString("success.file.moved") + currentTaskCount.incrementAndGet());
                                 latch.countDown();
                             }
                         });
