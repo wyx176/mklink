@@ -6,6 +6,7 @@ import com.gzzjwd.mklink.enums.ControlEnum;
 import com.gzzjwd.mklink.service.IMkLinkService;
 import com.gzzjwd.mklink.util.AlertUtil;
 import com.gzzjwd.mklink.util.FileUtil;
+import com.gzzjwd.mklink.util.LanguageUtil;
 import com.gzzjwd.mklink.util.UI;
 
 import java.io.File;
@@ -26,45 +27,45 @@ public abstract class MkLinkService implements IMkLinkService {
     @Override
 public final boolean mkLink(MkLink link) {
     if (StrUtil.isEmpty(link.getSourcePath())) {
-        return handleFailure("源路径不能为空！");
+        return handleFailure(LanguageUtil.getString("error.source.path.empty"));
     }
     if (StrUtil.isEmpty(link.getTargetPath())) {
-        return handleFailure("映射路径不能为空！");
+        return handleFailure(LanguageUtil.getString("error.target.path.empty"));
     }
     if (link.getTargetPath().equals(link.getSourcePath())) {
-        return handleFailure("源路径与映射路径相同，请检查！");
+        return handleFailure(LanguageUtil.getString("error.path.same"));
     }
 
     // 判断源路径是否已经是软链接
     try {
         if (FileUtil.isLink(new File(link.getSourcePath()))) {
-            return handleFailure("源路径已经是软链接！");
+            return handleFailure(LanguageUtil.getString("error.source.already.link"));
         }
     } catch (IOException e) {
         // 可以考虑添加日志记录：logger.warn("检查源路径是否为软链接时发生异常", e);
-        return handleFailure("无法验证源路径是否为软链接，请检查路径有效性或权限！");
+        return handleFailure(LanguageUtil.getString("error.source.link.check.failed"));
     }
 
     // 判断目标路径是否存在
     if (!FileUtil.exist(link.getTargetPath())) {
         if (FileUtil.mkdir(link.getTargetPath())==null) {
-            return handleFailure("创建映射路径失败！");
+            return handleFailure(LanguageUtil.getString("error.target.create.failed"));
         }
     }
     
     // 判断目标路径是否已经是软链接
     try {
         if (FileUtil.isLink(new File(link.getTargetPath()))) {
-            return handleFailure("映射路径已是软链接！");
+            return handleFailure(LanguageUtil.getString("error.target.already.link"));
         }
     } catch (IOException e) {
         // 可以考虑添加日志记录：logger.warn("检查目标路径是否为软链接时发生异常", e);
-        return handleFailure("无法验证映射路径是否为软链接，请检查路径有效性或权限！");
+        return handleFailure(LanguageUtil.getString("error.target.link.check.failed"));
     }
 
     // 判断是否正确的路径盘符
     if (!FileUtil.validPath(link.getTargetPath())) {
-        return handleFailure("映射路径无效，请检查！");
+        return handleFailure(LanguageUtil.getString("error.target.path.invalid"));
     }
     UI.clearListViewItem();
     return doMkLink(link);
@@ -73,7 +74,7 @@ public final boolean mkLink(MkLink link) {
 private boolean handleFailure(String message) {
     AlertUtil.information(message);
     UI.setDisable(false);
-    UI.updateLabelText(ControlEnum.BTN_LINK, "设置软链接");
+    UI.updateLabelText(ControlEnum.BTN_LINK, LanguageUtil.getString("button.link"));
     UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, message);
     return false;
 }
@@ -87,17 +88,17 @@ private boolean handleFailure(String message) {
     @Override
 public final boolean unMkLink(MkLink link){
     if(StrUtil.isEmpty(link.getSourcePath())){
-        handleUnlinkError("源路径不能为空！");
+        handleUnlinkError(LanguageUtil.getString("error.unlink.source.empty"));
         return false;
     }
     
     try {
         if(!FileUtil.isLink(new File(link.getSourcePath()))){
-            handleUnlinkError("源路径非软链接！");
+            handleUnlinkError(LanguageUtil.getString("error.source.not.link"));
             return false;
         }
     }catch (IOException e){
-        handleUnlinkError("源路径非软链接！");
+        handleUnlinkError(LanguageUtil.getString("error.source.not.link"));
         return false;
     }
     UI.clearListViewItem();
@@ -107,8 +108,8 @@ public final boolean unMkLink(MkLink link){
 private void handleUnlinkError(String message) {
     AlertUtil.information(message);
     UI.setDisable(false);
-    UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消软链接");
-    UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS,message);
+    UI.updateLabelText(ControlEnum.BTN_UNLINK, LanguageUtil.getString("button.unlink"));
+    UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, message);
 }
 
     

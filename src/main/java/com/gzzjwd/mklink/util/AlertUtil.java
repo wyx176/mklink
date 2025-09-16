@@ -10,7 +10,7 @@ import javafx.scene.control.Alert;
 public class AlertUtil {
     public static void information(String msg){
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("提示");
+        alert.setTitle(LanguageUtil.getString("alert.title"));
         alert.setHeaderText(null);
         alert.setContentText(msg);
         alert.showAndWait();

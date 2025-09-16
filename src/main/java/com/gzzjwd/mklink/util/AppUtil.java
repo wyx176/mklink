@@ -6,6 +6,7 @@ import cn.hutool.core.util.RuntimeUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.HttpUtil;
 import com.gzzjwd.mklink.enums.Constant;
+import com.gzzjwd.mklink.util.LanguageUtil;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -85,9 +86,9 @@ public class AppUtil {
                                     public void run() {
                                         //弹窗
                                         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                                        alert.setTitle("提示");
-                                        alert.setHeaderText(null);
-                                        alert.setContentText("有新版本更新！前往查看?");
+                                        alert.setTitle(LanguageUtil.getString("alert.title"));
+                                        alert.setHeaderText(LanguageUtil.getString("alert.header"));
+                                        alert.setContentText(LanguageUtil.getString("alert.content"));
                                         
                                         Optional<ButtonType> result = alert.showAndWait();
                                         if (result.get() == ButtonType.OK){

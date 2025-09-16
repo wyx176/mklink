@@ -16,6 +16,7 @@ import javafx.stage.DirectoryChooser;
 
 import java.io.File;
 import java.util.Arrays;
+import java.util.Locale;
 
 /**
  * 操作入口
@@ -41,6 +42,39 @@ public class MkLinkController {
     
     @FXML
     private Button btnUnLink;
+    
+    @FXML
+    private Button btnOpenUrl;
+    
+    /**
+     * 语言切换按钮
+     */
+    @FXML
+    private Button btnLanguage;
+    
+    /**
+     * 标签引用
+     */
+    @FXML
+    private Label labSource;
+    @FXML
+    private Label labTarget;
+    @FXML
+    private Label labThread;
+    @FXML
+    private Label labWarning;
+    @FXML
+    private Label labInstructions;
+    @FXML
+    private Label labInstruction1;
+    @FXML
+    private Label labInstruction2;
+    @FXML
+    private Label labInstruction3;
+    @FXML
+    private Label labInstruction4;
+    @FXML
+    private Label labErrorLog;
     
     /**
      * 成功日志
@@ -107,6 +141,56 @@ public class MkLinkController {
         });
         // 初始化线程池
         new GlobalThreadPool(threadCount);
+        
+        // 初始化语言相关文本
+        updateUIText();
+    }
+    
+    /**
+     * 更新界面文本
+     */
+    private void updateUIText() {
+        // 更新按钮文本
+        btnSource.setText(LanguageUtil.getString("button.source.choose"));
+        btnTarget.setText(LanguageUtil.getString("button.target.choose"));
+        btnLink.setText(LanguageUtil.getString("button.link"));
+        btnUnLink.setText(LanguageUtil.getString("button.unlink"));
+        btnOpenUrl.setText(LanguageUtil.getString("button.openurl"));
+        
+        // 更新标签文本
+        labSource.setText(LanguageUtil.getString("label.source"));
+        labTarget.setText(LanguageUtil.getString("label.target"));
+        labThread.setText(LanguageUtil.getString("label.thread"));
+        labWarning.setText(LanguageUtil.getString("label.warning"));
+        labInstructions.setText(LanguageUtil.getString("label.instructions"));
+        labInstruction1.setText(LanguageUtil.getString("instruction.1"));
+        labInstruction2.setText(LanguageUtil.getString("instruction.2"));
+        // 处理换行符
+        String instruction3Text = LanguageUtil.getString("instruction.3");
+        labInstruction3.setText(instruction3Text.replace("\\n", System.lineSeparator()));
+        labInstruction4.setText(LanguageUtil.getString("instruction.4"));
+        fileSize.setText(LanguageUtil.getString("label.log"));
+        labErrorLog.setText(LanguageUtil.getString("label.errorlog"));
+        
+        // 更新提示文本
+        txtSource.setPromptText(LanguageUtil.getString("textfield.source.prompt"));
+        txtTarget.setPromptText(LanguageUtil.getString("textfield.target.prompt"));
+        
+        // 更新语言切换按钮文本
+        btnLanguage.setText(LanguageUtil.getString("button.language.switch"));
+    }
+    
+    /**
+     * 切换语言
+     */
+    @FXML
+    protected void onBtnLanguageSwitch() {
+        if (LanguageUtil.getCurrentLocale().getLanguage().equals(Locale.SIMPLIFIED_CHINESE.getLanguage())) {
+            LanguageUtil.switchToEnglish();
+        } else {
+            LanguageUtil.switchToChinese();
+        }
+        updateUIText();
     }
     
     /**
@@ -115,7 +199,7 @@ public class MkLinkController {
     @FXML
     protected void onBtnSourceChooser() {
         DirectoryChooser chooser=new DirectoryChooser();
-        chooser.setTitle("选择源路径");
+        chooser.setTitle(LanguageUtil.getString("button.source.choose"));
         if(StrUtil.isNotEmpty(txtSource.getText())){
             chooser.setInitialDirectory(new File(txtSource.getText()));
         }
@@ -132,7 +216,7 @@ public class MkLinkController {
     @FXML
     protected void onBtnTargetChooser() {
         DirectoryChooser chooser=new DirectoryChooser();
-        chooser.setTitle("选择映射路径");
+        chooser.setTitle(LanguageUtil.getString("button.target.choose"));
         if(StrUtil.isNotEmpty(txtTarget.getText()) && FileUtil.exist(txtTarget.getText())){
             chooser.setInitialDirectory(new File(txtTarget.getText()));
         }
@@ -147,7 +231,7 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnLink() {
-        UI.updateLabelText(ControlEnum.BTN_LINK, "设置中...");
+        UI.updateLabelText(ControlEnum.BTN_LINK, LanguageUtil.getString("button.link"));
         UI.setDisable(true, Arrays.asList(ControlEnum.LIST_VIEW_SUCCESS,ControlEnum.LIST_VIEW_ERROR));
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(LinkTypeEnum.J).mkLink(new MkLink(txtSource.getText(),txtTarget.getText(), LinkTypeEnum.J, Integer.parseInt(txtThreadCount.getText())));
@@ -158,7 +242,7 @@ public class MkLinkController {
      */
     @FXML
     protected void onBtnUnLink() {
-        UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消中...");
+        UI.updateLabelText(ControlEnum.BTN_UNLINK, LanguageUtil.getString("button.unlink"));
         UI.setDisable(true, Arrays.asList(ControlEnum.LIST_VIEW_SUCCESS,ControlEnum.LIST_VIEW_ERROR));
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(LinkTypeEnum.J).unMkLink(new MkLink(txtSource.getText()));

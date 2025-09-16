@@ -10,38 +10,39 @@
                 <AnchorPane layoutX="51.0" layoutY="16.0" prefHeight="73.0" prefWidth="597.0" style=" -fx-border-radius: 10;">
                     <children>
                         <Label fx:id="labSource" layoutX="19.0" layoutY="21.0" prefHeight="46.0" prefWidth="75.0" text="源路径：" />
-                        <TextField fx:id="txtSource"  disable="true" layoutX="77.0" layoutY="31.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择源路径" />
+                        <TextField fx:id="txtSource"  disable="true" layoutX="95.0" layoutY="31.0" prefHeight="23.0" prefWidth="370.0" promptText="请选择源路径" />
                         <Button fx:id="btnSource" layoutX="488.0" layoutY="30.0" mnemonicParsing="false" onAction="#onBtnSourceChooser" text="选择路径" />
-                  <Label layoutX="171.0" layoutY="2.0" text="请以管理员身份运行" textFill="#f60505">
+                  <Label fx:id="labWarning" layoutX="171.0" layoutY="2.0" text="请以管理员身份运行" textFill="#f60505">
                      <font>
                         <Font size="15.0" />
                      </font>
                   </Label>
+                  <Button fx:id="btnLanguage" layoutX="488.0" layoutY="2.0" mnemonicParsing="false" onAction="#onBtnLanguageSwitch" text="EN" />
                     </children>
                 </AnchorPane>
                 <AnchorPane layoutX="51.0" layoutY="77.0" prefHeight="46.0" prefWidth="597.0" >
                     <children>
                         <Label fx:id="labTarget" layoutX="18.0" layoutY="12.0" prefHeight="46.0" prefWidth="75.0" text="映射路径：" />
-                        <TextField fx:id="txtTarget" layoutX="77.0" layoutY="25.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择映射路径(不存在时自动创建)" />
+                        <TextField fx:id="txtTarget" layoutX="95.0" layoutY="25.0" prefHeight="23.0" prefWidth="370.0" promptText="请选择映射路径(不存在时自动创建)" />
                         <Button fx:id="btnTarget" layoutX="488.0" layoutY="25.0" mnemonicParsing="false" onAction="#onBtnTargetChooser" text="选择路径" />
                     </children>
                 </AnchorPane>
                 <AnchorPane layoutX="51.0" layoutY="147.0" prefHeight="180.0" prefWidth="597.0">
                     <children>
-                        <Label layoutX="20.0" layoutY="25.0" text="线程数：" />
+                        <Label fx:id="labThread" layoutX="20.0" layoutY="25.0" text="线程数：" />
                         <TextField fx:id="txtThreadCount" layoutX="70.0" layoutY="20.0" prefHeight="26.0" prefWidth="60.0" text="1" />
                         <Button fx:id="btnLink" layoutX="260" layoutY="20.0" mnemonicParsing="false" onAction="#onBtnLink" prefHeight="46.0" prefWidth="143.0" text="设置软连接" textFill="#ff0505" />
                         <Button fx:id="btnUnLink" layoutX="410" layoutY="20.0" mnemonicParsing="false" onAction="#onBtnUnLink" prefHeight="46.0" prefWidth="143.0" text="取消软连接" />
-                        <Label layoutX="20.0" layoutY="80.0" text="操作说明：">
+                        <Label fx:id="labInstructions" layoutX="20.0" layoutY="80.0" text="操作说明：">
                             <font>
                                 <Font size="14.0" />
                             </font>
                         </Label>
-                        <Label layoutX="20.0" layoutY="105.0" text="1、设置软链接需要源路径和映射路径" />
-                        <Label layoutX="20.0" layoutY="125.0" text="2、取消软链接只需选择源路径即可" textFill="#e90000" />
-                        <Label layoutX="20.0" layoutY="145.0" wrapText="true" text="3、部分文件如果出现移动失败&#10;根据错误提示解决后可继续设置软链接&#10;直到所有文件处理完毕后，软连接会设置成功" />
-                        <Label layoutX="20.0" layoutY="195.0" text="4、线程数用于控制处理并发数量，默认CPU核心*2" />
-                        <Button fx:id="btnOpenUrl" layoutX="410" layoutY="145.0" mnemonicParsing="false" onAction="#onBtnOpenUrl" prefHeight="34.0" prefWidth="143.0" text="查看项目" />
+                        <Label fx:id="labInstruction1" layoutX="20.0" layoutY="105.0" text="1、设置软链接需要源路径和映射路径" />
+                        <Label fx:id="labInstruction2" layoutX="20.0" layoutY="125.0" text="2、取消软链接只需选择源路径即可" textFill="#e90000" />
+                        <Label fx:id="labInstruction3" layoutX="20.0" layoutY="145.0" wrapText="true" text="3、部分文件如果出现移动失败&#10;根据错误提示解决后可继续设置软链接&#10;直到所有文件处理完毕后，软连接会设置成功" />
+                        <Label fx:id="labInstruction4" layoutX="20.0" layoutY="195.0" text="4、线程数用于控制处理并发数量，默认CPU核心*2" />
+                        <Button fx:id="btnOpenUrl" layoutX="410" layoutY="115.0" mnemonicParsing="false" onAction="#onBtnOpenUrl" prefHeight="34.0" prefWidth="143.0" text="查看项目" />
                     </children>
                 </AnchorPane>
             </children>
@@ -56,7 +57,7 @@
         <!-- 错误日志输出区域 -->
         <AnchorPane prefHeight="150.0" prefWidth="700.0" VBox.vgrow="NEVER" style="-fx-padding: 0 0 10 0;">
             <children>
-                <Label layoutX="14.0" layoutY="5.0" text="错误日志：" textFill="red" />
+                <Label fx:id="labErrorLog" layoutX="14.0" layoutY="5.0" text="错误日志：" textFill="red" />
                 <ListView fx:id="listViewError" layoutX="14.0" layoutY="25.0" prefHeight="120.0" prefWidth="672.0" style="-fx-text-fill: red; -fx-border-color: red;" />
             </children>
         </AnchorPane>
