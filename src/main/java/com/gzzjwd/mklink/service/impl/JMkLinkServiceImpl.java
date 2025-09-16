@@ -27,13 +27,13 @@ public class JMkLinkServiceImpl extends MkLinkService {
             UI.setDisable(false);
             //判断源路径下是否还有文件
             if (Objects.requireNonNull(new File(link.getSourcePath()).listFiles()).length>0) {
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR, "请检查错误日志");
+                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR, "请检查错误日志");
                 AlertUtil.information("请检查错误日志");
                 return;
             }
             //删除源文件夹
             if(!FileUtil.del(link.getSourcePath())){
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR, "删除失败："+link.getSourcePath());
+                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR, "删除失败："+link.getSourcePath());
                 AlertUtil.information("删除失败："+link.getSourcePath());
                 return;
             }
@@ -44,10 +44,10 @@ public class JMkLinkServiceImpl extends MkLinkService {
             //判断是否链接成功
             boolean ret = cmdRet.contains("<<===>>");
             if (ret) {
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS, "链接成功：\n" + cmdRet);
+                UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, "链接成功：\n" + cmdRet);
                 AlertUtil.information("链接成功：\n" + cmdRet);
             } else {
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR, "链接失败：\n" + cmdRet);
+                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR, "链接失败：\n" + cmdRet);
                 AlertUtil.information("链接失败：\n" + cmdRet);
             }
         });
@@ -72,20 +72,20 @@ public class JMkLinkServiceImpl extends MkLinkService {
             if (success) {
                 UI.setDisable(false);
                 UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消软链接");
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"取消软链接成功");
+                UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS,"取消软链接成功");
                 AlertUtil.information("取消软链接成功！");
                 return true;
             } else {
                 UI.setDisable(false);
                 UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消软链接");
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"删除软链接失败：" + result);
+                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR,"删除软链接失败：" + result);
                 AlertUtil.information("删除软链接失败：" + result);
                 return false;
             }
         } catch (Exception e) {
             UI.setDisable(false);
             UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消软链接");
-            UI.updateLabelText(ControlEnum.TEXT_AREA_ERROR,"删除软链接时发生错误：" + e.getMessage());
+            UI.updateLabelText(ControlEnum.LIST_VIEW_ERROR,"删除软链接时发生错误：" + e.getMessage());
             AlertUtil.information("删除软链接时发生错误：" + e.getMessage());
             return false;
         }

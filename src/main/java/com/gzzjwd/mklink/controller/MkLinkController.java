@@ -10,7 +10,7 @@ import com.gzzjwd.mklink.util.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
 
@@ -43,13 +43,16 @@ public class MkLinkController {
     private Button btnUnLink;
     
     /**
-     * 日志
+     * 成功日志
      */
     @FXML
-    private TextArea txtSuccess;
+    private ListView<String> listViewSuccess;
     
+    /**
+     * 成功日志
+     */
     @FXML
-    private TextArea txtError;
+    private ListView<String> listViewError;
     
     /**
      * 线程数量
@@ -67,15 +70,15 @@ public class MkLinkController {
     @FXML
     private void initialize() {
         // 注册控件
-        UI.registeredControls(new ControlWrapper<>(ControlEnum.TEXT_AREA_SUCCESS,txtSuccess)
-                ,new ControlWrapper<>(ControlEnum.TEXT_AREA_ERROR,txtError)
-                ,new ControlWrapper<>(ControlEnum.TXT_TARGET,txtTarget)
+        UI.registeredControls(new ControlWrapper<>(ControlEnum.TXT_TARGET,txtTarget)
                 ,new ControlWrapper<>(ControlEnum.BTN_SOURCE,btnSource)
                 ,new ControlWrapper<>(ControlEnum.BTN_TARGET,btnTarget)
                 ,new ControlWrapper<>(ControlEnum.BTN_LINK,btnLink)
                 ,new ControlWrapper<>(ControlEnum.BTN_UNLINK,btnUnLink)
                 ,new ControlWrapper<>(ControlEnum.TXT_THREAD_COUNT,txtThreadCount)
                 ,new ControlWrapper<>(ControlEnum.LABEL_FILE_SIZE,fileSize)
+                ,new ControlWrapper<>(ControlEnum.LIST_VIEW_SUCCESS,listViewSuccess)
+                ,new ControlWrapper<>(ControlEnum.LIST_VIEW_ERROR,listViewError)
         );
         int threadCount = AppUtil.calculateOptimalThreadCount();
         txtThreadCount.setText(threadCount+"");
@@ -145,7 +148,7 @@ public class MkLinkController {
     @FXML
     protected void onBtnLink() {
         UI.updateLabelText(ControlEnum.BTN_LINK, "设置中...");
-        UI.setDisable(true, Arrays.asList(ControlEnum.TEXT_AREA_ERROR,ControlEnum.TEXT_AREA_SUCCESS));
+        UI.setDisable(true, Arrays.asList(ControlEnum.LIST_VIEW_SUCCESS,ControlEnum.LIST_VIEW_ERROR));
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(LinkTypeEnum.J).mkLink(new MkLink(txtSource.getText(),txtTarget.getText(), LinkTypeEnum.J, Integer.parseInt(txtThreadCount.getText())));
     }
@@ -156,7 +159,7 @@ public class MkLinkController {
     @FXML
     protected void onBtnUnLink() {
         UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消中...");
-        UI.setDisable(true, Arrays.asList(ControlEnum.TEXT_AREA_ERROR,ControlEnum.TEXT_AREA_SUCCESS));
+        UI.setDisable(true, Arrays.asList(ControlEnum.LIST_VIEW_SUCCESS,ControlEnum.LIST_VIEW_ERROR));
         //根据mode值通过工厂获取具体调用哪个实现类
         mkLinkFactory.getFactory(LinkTypeEnum.J).unMkLink(new MkLink(txtSource.getText()));
     }

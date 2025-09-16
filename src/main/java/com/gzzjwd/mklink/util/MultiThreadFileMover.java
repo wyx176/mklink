@@ -51,7 +51,7 @@ public class MultiThreadFileMover {
     public void moveDirectory(String sourcePath, String targetPath, Integer threadCount, Runnable onComplete) {
         File sourceDir = new File(sourcePath);
         if (!sourceDir.exists() || !sourceDir.isDirectory()) {
-            UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"源路径不存在或不是文件夹");
+            UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR,"源路径不存在或不是文件夹");
             if (onComplete != null) {
                 Platform.runLater(onComplete);
             }
@@ -97,9 +97,9 @@ public class MultiThreadFileMover {
                                     moveFile(task.getSource(), task.getTarget());
                                 }
                             } catch (Exception e) {
-                                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"处理文件失败: " + task.getSource().getAbsolutePath() + ", 错误: " + e.getMessage());
+                                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR,"处理文件失败: " + e.getMessage());
                             } finally {
-                                UI.updateLabelText(ControlEnum.LABEL_FILE_SIZE, "日志输出：扫描到文件"+tasks.size() + " / 已处理："+currentTaskCount.incrementAndGet());
+                                UI.updateLabelText(ControlEnum.LABEL_FILE_SIZE, "日志输出：扫描到文件、文件夹"+tasks.size() + " / 已处理："+currentTaskCount.incrementAndGet());
                                 latch.countDown();
                             }
                         });
@@ -110,16 +110,16 @@ public class MultiThreadFileMover {
                         latch.await();
                         // 删除空的源子目录，但不删除最顶层目录
                         deleteEmptySubdirectories(sourceDir);
-                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS, Constant.MV_SUCCESS.getCode());
+                        UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, Constant.MV_SUCCESS.getCode());
                     } catch (InterruptedException e) {
-                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"任务被中断: " + e.getMessage());
+                        UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR,"任务被中断: " + e.getMessage());
                         Thread.currentThread().interrupt();
                     }
                 } else {
-                    UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"没有文件需要移动");
+                    UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS,"没有文件需要移动");
                 }
             } catch (Exception e) {
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"文件移动过程中发生错误: " + e.getMessage());
+                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR,"文件移动过程中发生错误: " + e.getMessage());
             } finally {
                 // 执行完成回调
                 if (onComplete != null) {
@@ -159,7 +159,6 @@ public class MultiThreadFileMover {
         if (dir == null || !dir.exists() || !dir.isDirectory()) {
             return;
         }
-        
         // 先递归处理子目录
         File[] files = dir.listFiles();
         if (files != null) {
@@ -174,7 +173,9 @@ public class MultiThreadFileMover {
         files = dir.listFiles();
         if (files != null && files.length == 0 && !dir.equals(topLevelSourceDir)) {
             if (!dir.delete()) {
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR, "删除空目录失败: " + dir.getAbsolutePath());
+                UI.addListViewItem(ControlEnum.LIST_VIEW_ERROR, "删除空目录失败: " + dir.getAbsolutePath());
+            }else{
+                UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, "删除空目录: " + dir.getAbsolutePath());
             }
         }
     }
@@ -192,6 +193,6 @@ public class MultiThreadFileMover {
         // 移动文件
         Files.move(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
 
-        UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,"已移动: " + sourceFile.getAbsolutePath());
+        UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, "已移动: " + sourceFile.getAbsolutePath());
     }
 }

@@ -66,7 +66,7 @@ public final boolean mkLink(MkLink link) {
     if (!FileUtil.validPath(link.getTargetPath())) {
         return handleFailure("映射路径无效，请检查！");
     }
-
+    UI.clearListViewItem();
     return doMkLink(link);
 }
 
@@ -74,7 +74,7 @@ private boolean handleFailure(String message) {
     AlertUtil.information(message);
     UI.setDisable(false);
     UI.updateLabelText(ControlEnum.BTN_LINK, "设置软链接");
-    UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS, message);
+    UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS, message);
     return false;
 }
 
@@ -100,7 +100,7 @@ public final boolean unMkLink(MkLink link){
         handleUnlinkError("源路径非软链接！");
         return false;
     }
-    
+    UI.clearListViewItem();
     return doUnMkLink(link);
 }
 
@@ -108,7 +108,7 @@ private void handleUnlinkError(String message) {
     AlertUtil.information(message);
     UI.setDisable(false);
     UI.updateLabelText(ControlEnum.BTN_UNLINK,"取消软链接");
-    UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS,message);
+    UI.addListViewItem(ControlEnum.LIST_VIEW_SUCCESS,message);
 }
 
     

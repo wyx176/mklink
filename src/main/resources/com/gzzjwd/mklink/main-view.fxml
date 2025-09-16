@@ -2,8 +2,7 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-
+<?import javafx.scene.text.Font?>
 <VBox prefHeight="400" prefWidth="700" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gzzjwd.mklink.controller.MkLinkController">
     <children>
         <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="411.0" VBox.vgrow="ALWAYS">
@@ -11,7 +10,7 @@
                 <AnchorPane layoutX="51.0" layoutY="16.0" prefHeight="73.0" prefWidth="597.0" style=" -fx-border-radius: 10;">
                     <children>
                         <Label fx:id="labSource" layoutX="19.0" layoutY="21.0" prefHeight="46.0" prefWidth="75.0" text="源路径：" />
-                        <TextField fx:id="txtSource"  disable="false" layoutX="77.0" layoutY="31.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择源路径" />
+                        <TextField fx:id="txtSource"  disable="true" layoutX="77.0" layoutY="31.0" prefHeight="23.0" prefWidth="389.0" promptText="请选择源路径" />
                         <Button fx:id="btnSource" layoutX="488.0" layoutY="30.0" mnemonicParsing="false" onAction="#onBtnSourceChooser" text="选择路径" />
                   <Label layoutX="171.0" layoutY="2.0" text="请以管理员身份运行" textFill="#f60505">
                      <font>
@@ -42,7 +41,6 @@
                         <Label layoutX="20.0" layoutY="125.0" text="2、取消软链接只需选择源路径即可" textFill="#e90000" />
                         <Label layoutX="20.0" layoutY="145.0" wrapText="true" text="3、部分文件如果出现移动失败&#10;根据错误提示解决后可继续设置软链接&#10;直到所有文件处理完毕后，软连接会设置成功" />
                         <Label layoutX="20.0" layoutY="195.0" text="4、线程数用于控制处理并发数量，默认CPU核心*2" />
-                        <Label layoutX="20.0" layoutY="210.0" text="5、日志记录具有延后性，弹出结果提示代表已完成，可忽略日志还在输出" />
                         <Button fx:id="btnOpenUrl" layoutX="410" layoutY="145.0" mnemonicParsing="false" onAction="#onBtnOpenUrl" prefHeight="34.0" prefWidth="143.0" text="查看项目" />
                     </children>
                 </AnchorPane>
@@ -52,14 +50,14 @@
         <AnchorPane prefHeight="150.0" prefWidth="700.0" VBox.vgrow="NEVER">
             <children>
                 <Label layoutX="14.0" layoutY="5.0" fx:id="fileSize" text="日志输出：" />
-                <TextArea fx:id="txtSuccess" editable="true" layoutX="14.0" layoutY="25.0" prefHeight="120.0" prefWidth="672.0" wrapText="true" />
+                <ListView fx:id="listViewSuccess" layoutX="14.0" layoutY="25.0" prefHeight="120.0" prefWidth="672.0" />
             </children>
         </AnchorPane>
         <!-- 错误日志输出区域 -->
         <AnchorPane prefHeight="150.0" prefWidth="700.0" VBox.vgrow="NEVER" style="-fx-padding: 0 0 10 0;">
             <children>
                 <Label layoutX="14.0" layoutY="5.0" text="错误日志：" textFill="red" />
-                <TextArea fx:id="txtError" editable="true" layoutX="14.0" layoutY="25.0" prefHeight="120.0" prefWidth="672.0" wrapText="true" style="-fx-text-fill: red;"/>
+                <ListView fx:id="listViewError" layoutX="14.0" layoutY="25.0" prefHeight="120.0" prefWidth="672.0" style="-fx-text-fill: red; -fx-border-color: red;" />
             </children>
         </AnchorPane>
     </children>
