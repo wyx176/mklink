@@ -9,6 +9,7 @@ import com.gzzjwd.mklink.enums.LinkTypeEnum;
 import com.gzzjwd.mklink.util.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
@@ -20,6 +21,9 @@ import java.util.Arrays;
  * 操作入口
  */
 public class MkLinkController {
+    
+    @FXML
+    public Label fileSize;
     @FXML
     private TextField txtSource;
     
@@ -71,6 +75,7 @@ public class MkLinkController {
                 ,new ControlWrapper<>(ControlEnum.BTN_LINK,btnLink)
                 ,new ControlWrapper<>(ControlEnum.BTN_UNLINK,btnUnLink)
                 ,new ControlWrapper<>(ControlEnum.TXT_THREAD_COUNT,txtThreadCount)
+                ,new ControlWrapper<>(ControlEnum.LABEL_FILE_SIZE,fileSize)
         );
         int threadCount = AppUtil.calculateOptimalThreadCount();
         txtThreadCount.setText(threadCount+"");

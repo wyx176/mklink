@@ -1,7 +1,9 @@
 package com.gzzjwd.mklink.util;
 
 import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 全局线程池工具类，支持动态调整线程池大小
@@ -17,7 +19,15 @@ public class GlobalThreadPool {
      * @param threadCount 核心线程数
      */
     public GlobalThreadPool(int threadCount) {
-        THREAD_POOL = (ThreadPoolExecutor) Executors.newFixedThreadPool(threadCount);
+        THREAD_POOL = new ThreadPoolExecutor(
+                threadCount
+                , threadCount
+                , 30L
+                , TimeUnit.MILLISECONDS
+                ,new LinkedBlockingDeque<>()
+                , Executors.defaultThreadFactory()
+                , new ThreadPoolExecutor.CallerRunsPolicy()
+        );
     }
     
     /**

@@ -10,13 +10,37 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class MultiThreadFileMover {
     private ExecutorService executor;
-    
+    private File topLevelSourceDir; // 保存最顶层的源目录
+
+    /**
+     * 文件/目录信息封装类
+     */
+    private static class FileMoveTask {
+        private final File source;
+        private final File target;
+
+        public FileMoveTask(File source, File target) {
+            this.source = source;
+            this.target = target;
+        }
+
+        public File getSource() {
+            return source;
+        }
+
+        public File getTarget() {
+            return target;
+        }
+    }
+
     /**
      * 多线程移动文件夹及其内容
      * @param sourcePath 源文件夹路径
@@ -33,6 +57,9 @@ public class MultiThreadFileMover {
             }
             return;
         }
+
+        // 保存最顶层源目录引用
+        topLevelSourceDir = sourceDir;
         
         // 创建目标文件夹
         File targetDir = new File(targetPath);
@@ -45,35 +72,44 @@ public class MultiThreadFileMover {
         }
         // 创建线程池
         executor = GlobalThreadPool.getInstance();
-        
+        // 初始化计数器
+        AtomicInteger currentTaskCount = new AtomicInteger(0);
         // 在单独的线程中执行移动任务，避免阻塞
         new Thread(() -> {
             try {
-                // 收集所有需要移动的文件
-                File[] files = sourceDir.listFiles();
-                if (files != null && files.length > 0) {
+                // 先扫描所有需要移动的文件和文件夹
+                List<FileMoveTask> tasks = new ArrayList<>();
+                scanFiles(sourceDir, targetDir, tasks);
+                
+                if (!tasks.isEmpty()) {
                     // 使用CountDownLatch跟踪任务完成
-                    CountDownLatch latch = new CountDownLatch(files.length);
-                    
+                    CountDownLatch latch = new CountDownLatch(tasks.size());
+
                     // 为每个文件/文件夹分配一个任务
-                    for (File file : files) {
-                        final File currentFile = file;
-                        final File targetFile = new File(targetDir, file.getName());
-                        
+                    for (FileMoveTask task : tasks) {
                         executor.submit(() -> {
                             try {
-                                moveFileOrDirectory(currentFile, targetFile);
+                                if (task.getSource().isDirectory()) {
+                                    // 创建目标目录
+                                    task.getTarget().mkdirs();
+                                } else {
+                                    // 移动文件
+                                    moveFile(task.getSource(), task.getTarget());
+                                }
                             } catch (Exception e) {
-                                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"处理文件失败: " + currentFile.getAbsolutePath() + ", 错误: " + e.getMessage());
+                                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"处理文件失败: " + task.getSource().getAbsolutePath() + ", 错误: " + e.getMessage());
                             } finally {
+                                UI.updateLabelText(ControlEnum.LABEL_FILE_SIZE, "日志输出：扫描到文件"+tasks.size() + " / 已处理："+currentTaskCount.incrementAndGet());
                                 latch.countDown();
                             }
                         });
                     }
-                    
+
                     // 等待所有任务完成
                     try {
                         latch.await();
+                        // 删除空的源子目录，但不删除最顶层目录
+                        deleteEmptySubdirectories(sourceDir);
                         UI.appendTextAreaText(ControlEnum.TEXT_AREA_SUCCESS, Constant.MV_SUCCESS.getCode());
                     } catch (InterruptedException e) {
                         UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"任务被中断: " + e.getMessage());
@@ -92,54 +128,67 @@ public class MultiThreadFileMover {
             }
         }).start();
     }
-    
-    
+
     /**
-     * 移动文件或目录（递归）
+     * 递归扫描所有需要处理的文件和目录
+     * @param sourceDir 源目录
+     * @param targetDir 目标目录
+     * @param tasks 任务列表
      */
-    private void moveFileOrDirectory(File source, File target) {
-        if (source.isDirectory()) {
-            // 如果是文件夹，创建对应的目标文件夹
-            target.mkdirs();
-            // 处理子文件和子文件夹
-            File[] files = source.listFiles();
-            if (files != null) {
-                for (File file : files) {
-                    File targetFile = new File(target, file.getName());
-                    try {
-                        moveFileOrDirectory(file, targetFile);
-                    } catch (Exception e) {
-                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"处理子文件/文件夹失败: " + file.getAbsolutePath() + ", 错误: " + e.getMessage());
-                    }
+    private void scanFiles(File sourceDir, File targetDir, List<FileMoveTask> tasks) {
+        File[] files = sourceDir.listFiles();
+        
+        if (files != null) {
+            for (File file : files) {
+                File targetFile = new File(targetDir, file.getName());
+                tasks.add(new FileMoveTask(file, targetFile));
+                UI.updateLabelText(ControlEnum.LABEL_FILE_SIZE, "日志输出：扫描到文件、文件夹"+tasks.size());
+                // 如果是目录，递归扫描
+                if (file.isDirectory()) {
+                    scanFiles(file, targetFile, tasks);
                 }
-                
-                // 移动完所有内容后尝试删除空目录
-                if (source.list() != null && Objects.requireNonNull(source.list()).length == 0) {
-                    if (!source.delete()) {
-                        UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"删除空目录失败: " + source.getAbsolutePath());
-                    }
-                }
-            }
-        } else {
-            // 如果是文件，执行移动操作
-            try {
-                moveFile(source, target);
-            } catch (IOException e) {
-                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR,"移动文件失败: " + source.getAbsolutePath() + ", 错误: " + e.getMessage());
             }
         }
     }
     
+    /**
+     * 递归删除空的子目录，但不删除最顶层目录
+     * @param dir 需要检查的目录
+     */
+    private void deleteEmptySubdirectories(File dir) {
+        if (dir == null || !dir.exists() || !dir.isDirectory()) {
+            return;
+        }
+        
+        // 先递归处理子目录
+        File[] files = dir.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isDirectory()) {
+                    deleteEmptySubdirectories(file);
+                }
+            }
+        }
+        
+        // 检查当前目录是否为空，且不是最顶层目录，如果是则删除
+        files = dir.listFiles();
+        if (files != null && files.length == 0 && !dir.equals(topLevelSourceDir)) {
+            if (!dir.delete()) {
+                UI.appendTextAreaText(ControlEnum.TEXT_AREA_ERROR, "删除空目录失败: " + dir.getAbsolutePath());
+            }
+        }
+    }
+
     /**
      * 移动单个文件
      */
     private void moveFile(File sourceFile, File targetFile) throws IOException {
         Path sourcePath = Paths.get(sourceFile.getAbsolutePath());
         Path targetPath = Paths.get(targetFile.getAbsolutePath());
-        
+
         // 确保目标文件夹存在
         targetPath.getParent().toFile().mkdirs();
-        
+
         // 移动文件
         Files.move(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
 

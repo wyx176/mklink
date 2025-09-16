@@ -14,4 +14,6 @@ public class ControlEnum {
     public static String BTN_TARGET="btnTarget";
     public static String BTN_UNLINK="btnUnLink";
     public static String TXT_THREAD_COUNT="txtThreadCount";
+    
+    public static String LABEL_FILE_SIZE="fileSize";
 }
